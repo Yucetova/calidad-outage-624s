@@ -227,7 +227,7 @@
         <span>GUÍA DE CALIDAD <span style="font-weight:400;color:#b7c9c1">/ 624S</span></span>
       </a>
       <nav aria-label="Navegación principal">
-        <a href="#cronograma">Cronograma</a>
+        <a href="#resumen">Resumen</a>
         <a href="#protocolos">Protocolos</a>
         <a href="#alcance">Alcance</a>
       </nav>
@@ -238,44 +238,44 @@
     <div class="wrap hero-content">
       <div class="eyebrow">Mantenimiento · Outage 2026</div>
       <h1>Protocolos de calidad<br>Clarificador 2</h1>
-      <p>Guía de puntos de control para preparar y ejecutar el outage del espesador 624S, organizada según las actividades y secuencia indicadas en la carta Gantt.</p>
+      <p>Guía de calidad para las actividades de mantenimiento en negrita de la carta Gantt, con su OT asociada cuando está indicada.</p>
       <div class="hero-tags">
         <span class="tag">OCFC2503 · Outage 624S</span>
-        <span class="tag">Preparativos + equipo detenido</span>
+        <span class="tag">Solo actividades de mantenimiento en negrita</span>
         <span class="tag">Diciembre 2026</span>
       </div>
     </div>
   </section>
 
-  <div class="wrap summary" aria-label="Resumen del cronograma">
+  <div class="wrap summary" id="resumen" aria-label="Resumen de actividades de mantenimiento">
     <div class="summary-grid">
       <article class="metric">
-        <div class="metric-label">Ventana de outage</div>
-        <div class="metric-value">02–24 dic</div>
-        <div class="metric-note">08:00 a 08:00 · 23 días</div>
+        <div class="metric-label">Actividades en negrita</div>
+        <div class="metric-value" id="activity-total">175</div>
+        <div class="metric-note">Sección de mantenimiento</div>
       </article>
       <article class="metric">
-        <div class="metric-label">Preparativos</div>
-        <div class="metric-value">18 nov–01 dic</div>
-        <div class="metric-note">Materiales, herramientas y áreas</div>
+        <div class="metric-label">OT identificadas</div>
+        <div class="metric-value" id="order-total">8</div>
+        <div class="metric-note">Según columna “Order” y jerarquía de la carta</div>
       </article>
       <article class="metric">
-        <div class="metric-label">Equipo detenido</div>
-        <div class="metric-value">524,5 h</div>
-        <div class="metric-note">02 dic 08:00 – 24 dic 04:30</div>
+        <div class="metric-label">OT no indicada</div>
+        <div class="metric-value" id="missing-order-total">67</div>
+        <div class="metric-note">La carta no muestra una OT asociada</div>
       </article>
       <article class="metric">
-        <div class="metric-label">Horizonte del proyecto</div>
-        <div class="metric-value">18 nov–30 dic</div>
-        <div class="metric-note">1.023,5 h indicadas en la carta</div>
+        <div class="metric-label">Periodo de mantenimiento</div>
+        <div class="metric-value">03–20 dic</div>
+        <div class="metric-note">Fechas de las actividades seleccionadas</div>
       </article>
     </div>
     <section class="progress-panel" aria-label="Avance de protocolos">
       <div class="progress-top">
         <strong>Avance de verificaciones</strong>
-        <span class="progress-count" id="progress-count">0 de 28 · 0%</span>
+        <span class="progress-count" id="progress-count">0 de 525 · 0%</span>
       </div>
-      <div class="progress-track" id="progress-track" role="progressbar" aria-label="Avance total de verificaciones" aria-valuemin="0" aria-valuemax="28" aria-valuenow="0">
+      <div class="progress-track" id="progress-track" role="progressbar" aria-label="Avance total de verificaciones" aria-valuemin="0" aria-valuemax="525" aria-valuenow="0">
         <div class="progress-fill" id="progress-fill"></div>
       </div>
       <div class="progress-actions">
@@ -289,61 +289,27 @@
   </div>
 
   <main class="wrap">
-    <section id="cronograma" aria-labelledby="timeline-title">
-      <div class="section-heading">
-        <div>
-          <div class="section-kicker">Secuencia del trabajo</div>
-          <h2 id="timeline-title">Calidad en cada etapa</h2>
-        </div>
-        <p>Los controles se ordenan con la lógica de la carta: preparar antes de intervenir y dejar evidencia verificable durante la ejecución.</p>
-      </div>
-      <div class="timeline">
-        <div class="timeline-track">
-          <article class="phase">
-            <div class="phase-date">18 nov – 01 dic</div>
-            <h3>01 · Preparativos</h3>
-            <p>Recepción y clasificación de repuestos; revisión de herramientas, equipos, áreas, grúa y andamios.</p>
-          </article>
-          <article class="phase">
-            <div class="phase-date">02 dic 08:00 – 24 dic 08:00</div>
-            <h3>02 · Ventana de outage</h3>
-            <p>Inicio de actividades con equipo detenido. La carta detalla el ramp down hasta el 09 dic 02:30.</p>
-          </article>
-          <article class="phase">
-            <div class="phase-date">Hasta 30 dic 23:30</div>
-            <h3>03 · Cierre del proyecto</h3>
-            <p>El horizonte del proyecto completo se extiende más allá de la ventana de outage indicada.</p>
-          </article>
-        </div>
-        <p class="timeline-foot">Hito inicial de equipo detenido según la carta: vaciado del espesador, 02 dic 08:00 – 03 dic 07:00.</p>
-      </div>
-    </section>
-
     <section id="protocolos" class="protocol-header" aria-labelledby="protocol-title">
       <div class="section-heading">
         <div>
-          <div class="section-kicker">Controles por actividad de la carta Gantt</div>
+          <div class="section-kicker">Actividades de mantenimiento en negrita</div>
               <h2 id="protocol-title">Protocolos por actividad</h2>
-              <p>Hay una ficha para cada actividad de trabajo; los listados de herramientas y recursos se agrupan bajo su actividad correspondiente.</p>
+              <p>Cada ficha muestra la OT directa o la asociada por la jerarquía de la carta. Cuando no aparece una OT, se indica expresamente.</p>
         </div>
       </div>
       <div class="controls">
         <div class="filters" role="group" aria-label="Filtrar protocolos por etapa">
           <button class="filter" type="button" aria-pressed="true" data-filter="todos">Todos</button>
-          <button class="filter" type="button" aria-pressed="false" data-filter="preparativos">Preparativos</button>
-          <button class="filter" type="button" aria-pressed="false" data-filter="rampdown">Equipo detenido · Ramp down</button>
           <button class="filter" type="button" aria-pressed="false" data-filter="mecanica">Mecánica</button>
           <button class="filter" type="button" aria-pressed="false" data-filter="electricidad">Electricidad</button>
-          <button class="filter" type="button" aria-pressed="false" data-filter="rampup">Ramp up</button>
-          <button class="filter" type="button" aria-pressed="false" data-filter="housekeeping">Housekeeping</button>
         </div>
         <label>
           <span class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Buscar protocolos</span>
-          <input class="search" id="search" type="search" placeholder="Buscar control o tarea…" autocomplete="off">
+          <input class="search" id="search" type="search" placeholder="Buscar OT o actividad…" autocomplete="off">
         </label>
       </div>
 
-      <div class="protocol-grid" id="protocol-grid">
+      <div class="protocol-grid" id="protocol-grid" hidden>
         <article class="protocol-card" data-category="preparativos" data-search="recepción repuestos materiales sector disposición final 5s housekeeping">
           <div class="card-top">
             <div class="card-meta"><span class="card-number">01 / MATERIALES</span><span class="card-progress">0/4 listos</span><span>18–25 nov</span></div>
@@ -470,7 +436,7 @@
           </div>
         </article>
       </div>
-      <p class="source-note" id="alcance"><strong>Base documental:</strong> “Carta Gantt C - OCFC2503 Outage 624S Clarificador 2 (BSD 02.12.2026)”. <strong>Dato por confirmar:</strong> el nombre del archivo indica OCFC2503, mientras que la fila resumen de la carta muestra OCFC2502. Las actividades y fechas reflejan las tareas de la carta; los controles son una guía y deben validarse contra los documentos aprobados del sitio.</p>
+      <p class="source-note" id="alcance"><strong>Base documental:</strong> “Carta Gantt C - OCFC2503 Outage 624S Clarificador 2 (BSD 02.12.2026)”. Se incluyen solo las actividades en negrita de la sección de mantenimiento; se excluyen preparativos, ramp down/up y housekeeping. La OT se toma de la fila o de la actividad padre cuando la jerarquía la relaciona; si no aparece, se indica “OT no indicada”. <strong>Dato por confirmar:</strong> el nombre del archivo indica OCFC2503, mientras que la fila resumen de la carta muestra OCFC2502. Los controles son una guía y deben validarse contra los documentos aprobados del sitio.</p>
       <aside class="alert" aria-label="Nota importante">
         <div class="alert-icon" aria-hidden="true">!</div>
         <div>
@@ -502,18 +468,17 @@
     const SUPABASE_ANON_KEY = "sb_publishable_Zl-Vx0ibewhj8ThjrCLDWA_zgq1Khbh";
     const SUPABASE_TABLE = "outage_checklist";
     const protocolGrid = document.querySelector("#protocol-grid");
-    const categoryNames = {
-      preparativos: "Preparativos",
-      rampdown: "Equipo detenido · Ramp down",
-      mecanica: "Mecánica",
-      electricidad: "Electricidad",
-      rampup: "Ramp up",
-      housekeeping: "Housekeeping",
-    };
 
     if (!Array.isArray(window.GANTT_ACTIVITIES)) {
       throw new Error("No se pudo cargar el catálogo de actividades de la carta Gantt.");
     }
+
+    const orders = new Set(window.GANTT_ACTIVITIES.map((activity) => activity.ot).filter(Boolean));
+    document.querySelector("#activity-total").textContent = String(window.GANTT_ACTIVITIES.length);
+    document.querySelector("#order-total").textContent = String(orders.size);
+    document.querySelector("#missing-order-total").textContent = String(
+      window.GANTT_ACTIVITIES.filter((activity) => !activity.ot).length,
+    );
 
     const protocolFragment = document.createDocumentFragment();
     for (const activity of window.GANTT_ACTIVITIES) {
@@ -521,38 +486,34 @@
       card.className = "protocol-card";
       card.dataset.category = activity.category;
       card.dataset.activityId = String(activity.id);
-      card.dataset.search = `${activity.id} ${activity.name} ${(activity.items || []).map((item) => item.name).join(" ")}`;
+      card.dataset.ot = activity.ot || "";
+      card.dataset.otSource = activity.otSource || "";
+      card.dataset.search = `${activity.id} ${activity.ot || ""} ${activity.name}`;
 
       const cardTop = document.createElement("div");
       cardTop.className = "card-top";
       const meta = document.createElement("div");
       meta.className = "card-meta";
-      appendTextElement(meta, "span", "card-number", `GANTT ${String(activity.id).padStart(4, "0")}`);
+      const orderLabel = activity.ot
+        ? `OT ${activity.ot}${activity.otSource === "actividad padre" ? " · asociada" : ""}`
+        : "OT no indicada";
+      appendTextElement(meta, "span", "card-number", `${orderLabel} · GANTT ${String(activity.id).padStart(4, "0")}`);
       appendTextElement(meta, "span", "card-progress", "0/0 listos");
       appendTextElement(meta, "span", "", activity.schedule);
       cardTop.append(meta);
       appendTextElement(cardTop, "h3", "", activity.name);
-      appendTextElement(
-        cardTop,
-        "p",
-        "",
-        activity.items
-          ? "Verificación agrupada de recursos e insumos detallados en esta actividad de la carta."
-          : "Actividad de la carta Gantt; registra las verificaciones y evidencias aplicables.",
-      );
+      appendTextElement(cardTop, "p", "", "Actividad de mantenimiento en negrita en la carta Gantt.");
 
       const cardBody = document.createElement("div");
       cardBody.className = "card-body";
       appendTextElement(cardBody, "h4", "", "Verificaciones");
       const checklist = document.createElement("ul");
       checklist.className = "checklist";
-      const verificationItems = activity.items
-        ? activity.items.map((item) => `Verificar cantidad, identificación, condición y disponibilidad: ${item.name}.`)
-        : [
-          "Confirmar documentos aprobados, permisos, aislamientos y condiciones previas aplicables.",
-          `Ejecutar «${activity.name}» según la secuencia aprobada y registrar medidas, cantidades o resultados.`,
-          "Inspeccionar el resultado, verificar los criterios aprobados y documentar desviaciones y cierre.",
-        ];
+      const verificationItems = [
+        "Confirmar documentos aprobados, permisos, aislamientos y condiciones previas aplicables.",
+        `Ejecutar «${activity.name}» según la secuencia aprobada y registrar medidas, cantidades o resultados.`,
+        "Inspeccionar el resultado, verificar los criterios aprobados y documentar desviaciones y cierre.",
+      ];
       for (const verification of verificationItems) {
         appendTextElement(checklist, "li", "", verification);
       }
@@ -562,17 +523,14 @@
       record.className = "record";
       appendTextElement(record, "strong", "", "Evidencia sugerida:");
       record.append(
-        document.createTextNode(
-          activity.items
-            ? " checklist de disponibilidad, certificados aplicables y registro de faltantes."
-            : " registro de ejecución, inspección o mediciones, fotografías y liberación cuando corresponda.",
-        ),
+        document.createTextNode(" registro de ejecución, inspección o mediciones, fotografías y liberación cuando corresponda."),
       );
       cardBody.append(record);
       card.append(cardTop, cardBody);
       protocolFragment.append(card);
     }
     protocolGrid.replaceChildren(protocolFragment);
+    protocolGrid.hidden = false;
 
     const filterButtons = [...document.querySelectorAll(".filter")];
     const cards = [...document.querySelectorAll(".protocol-card")];
@@ -974,7 +932,7 @@
       reportContent.replaceChildren();
       const title = appendTextElement(reportContent, "h2", "", "Informe de avance");
       title.id = "report-title";
-      appendTextElement(reportContent, "p", "report-subtitle", "Outage 624S Clarificador 2 · Protocolos de calidad");
+      appendTextElement(reportContent, "p", "report-subtitle", "Mantenimiento 624S · Actividades en negrita de la carta Gantt");
       appendTextElement(
         reportContent,
         "p",
@@ -1003,10 +961,10 @@
 
       const overview = document.createElement("section");
       overview.className = "report-section";
-      appendTextElement(overview, "h3", "", "Resumen por protocolo");
+      appendTextElement(overview, "h3", "", "Resumen por OT y actividad");
       const overviewTable = document.createElement("table");
       overviewTable.className = "report-table";
-      overviewTable.innerHTML = "<thead><tr><th>Protocolo</th><th>Avance</th><th>Porcentaje</th></tr></thead>";
+      overviewTable.innerHTML = "<thead><tr><th>OT</th><th>Actividad</th><th>Avance</th><th>Porcentaje</th></tr></thead>";
       const overviewBody = document.createElement("tbody");
 
       for (const card of cards) {
@@ -1014,6 +972,10 @@
         const cardCompleted = checks.filter((checkbox) => checkbox.checked).length;
         const cardPercentage = checks.length ? Math.round((cardCompleted / checks.length) * 100) : 0;
         const row = document.createElement("tr");
+        const orderLabel = card.dataset.ot
+          ? `OT ${card.dataset.ot}${card.dataset.otSource === "actividad padre" ? " · asociada" : ""}`
+          : "OT no indicada";
+        appendTextElement(row, "td", "", orderLabel);
         appendTextElement(row, "td", "", card.querySelector("h3").textContent);
         appendTextElement(row, "td", "", `${cardCompleted} de ${checks.length}`);
         appendTextElement(row, "td", "", `${cardPercentage}%`);
@@ -1028,11 +990,14 @@
         const cardCompleted = checks.filter((checkbox) => checkbox.checked).length;
         const section = document.createElement("section");
         section.className = "report-section";
+        const orderLabel = card.dataset.ot
+          ? `OT ${card.dataset.ot}${card.dataset.otSource === "actividad padre" ? " · asociada" : ""}`
+          : "OT no indicada";
         appendTextElement(
           section,
           "h3",
           "",
-          `${card.querySelector("h3").textContent} · ${cardCompleted}/${checks.length}`,
+          `${orderLabel} · ${card.querySelector("h3").textContent} · ${cardCompleted}/${checks.length}`,
         );
         const table = document.createElement("table");
         table.className = "report-table";
@@ -1060,21 +1025,26 @@
       appendTextElement(annexes, "h3", "", "Anexos · Archivos de respaldo");
       const annexTable = document.createElement("table");
       annexTable.className = "report-table";
-      annexTable.innerHTML = "<thead><tr><th>Protocolo</th><th>Archivo</th></tr></thead>";
+      annexTable.innerHTML = "<thead><tr><th>OT</th><th>Actividad</th><th>Archivo</th></tr></thead>";
       const annexBody = document.createElement("tbody");
       let annexCount = 0;
       for (const { card, files } of evidenceByCard) {
-        const protocol = card.querySelector("h3").textContent;
+        const orderLabel = card.dataset.ot
+          ? `OT ${card.dataset.ot}${card.dataset.otSource === "actividad padre" ? " · asociada" : ""}`
+          : "OT no indicada";
+        const activityName = card.querySelector("h3").textContent;
         if (!files.length) {
           const row = document.createElement("tr");
-          appendTextElement(row, "td", "", protocol);
+          appendTextElement(row, "td", "", orderLabel);
+          appendTextElement(row, "td", "", activityName);
           appendTextElement(row, "td", "", "Sin archivos adjuntos");
           annexBody.append(row);
           continue;
         }
         for (const file of files) {
           const row = document.createElement("tr");
-          appendTextElement(row, "td", "", protocol);
+          appendTextElement(row, "td", "", orderLabel);
+          appendTextElement(row, "td", "", activityName);
           const cell = document.createElement("td");
           const link = document.createElement("a");
           link.href = file.url;
@@ -1161,7 +1131,6 @@
     }
 
     searchInput.addEventListener("input", updateCards);
-    for (const card of cards) setupEvidenceUploader(card);
     loadEvidenceCatalog().catch((error) => {
       for (const card of cards) {
         const statusElement = card.querySelector(".evidence-status");
