@@ -273,9 +273,9 @@
     <section class="progress-panel" aria-label="Avance de protocolos">
       <div class="progress-top">
         <strong>Avance de verificaciones</strong>
-        <span class="progress-count" id="progress-count">0 de 528 · 0%</span>
+        <span class="progress-count" id="progress-count">0 de 352 · 0%</span>
       </div>
-      <div class="progress-track" id="progress-track" role="progressbar" aria-label="Avance total de verificaciones" aria-valuemin="0" aria-valuemax="528" aria-valuenow="0">
+      <div class="progress-track" id="progress-track" role="progressbar" aria-label="Avance total de verificaciones" aria-valuemin="0" aria-valuemax="352" aria-valuenow="0">
         <div class="progress-fill" id="progress-fill"></div>
       </div>
       <div class="progress-actions">
@@ -521,7 +521,6 @@
       const checklist = document.createElement("ul");
       checklist.className = "checklist";
       const verificationItems = [
-        "Confirmar documentos aprobados, permisos, aislamientos y condiciones previas aplicables.",
         `Ejecutar «${activity.name}» según la secuencia aprobada y registrar medidas, cantidades o resultados.`,
         "Inspeccionar el resultado, verificar los criterios aprobados y documentar desviaciones y cierre.",
       ];
@@ -564,7 +563,7 @@
     const EVIDENCE_FOLDER = "ACTIVITY-EVIDENCE";
 
     function checkKey(card, index) {
-      return `GANTT:${card.dataset.activityId}:${index}`;
+      return `GANTT:${card.dataset.activityId}:${index + 1}`;
     }
 
     function setSaveStatus(message, state = "") {
