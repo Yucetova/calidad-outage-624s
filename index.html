@@ -322,18 +322,20 @@
     <section id="protocolos" class="protocol-header" aria-labelledby="protocol-title">
       <div class="section-heading">
         <div>
-          <div class="section-kicker">Controles propuestos a partir de las tareas</div>
-          <h2 id="protocol-title">Protocolos de control</h2>
-          <p>Filtra por etapa o busca una tarea para ubicar rápidamente sus verificaciones y registros.</p>
+          <div class="section-kicker">Controles por actividad de la carta Gantt</div>
+              <h2 id="protocol-title">Protocolos por actividad</h2>
+              <p>Hay una ficha para cada actividad de trabajo; los listados de herramientas y recursos se agrupan bajo su actividad correspondiente.</p>
         </div>
       </div>
       <div class="controls">
         <div class="filters" role="group" aria-label="Filtrar protocolos por etapa">
           <button class="filter" type="button" aria-pressed="true" data-filter="todos">Todos</button>
           <button class="filter" type="button" aria-pressed="false" data-filter="preparativos">Preparativos</button>
-          <button class="filter" type="button" aria-pressed="false" data-filter="equipos">Equipos e izaje</button>
-          <button class="filter" type="button" aria-pressed="false" data-filter="areas">Áreas y accesos</button>
-          <button class="filter" type="button" aria-pressed="false" data-filter="parada">Equipo detenido</button>
+          <button class="filter" type="button" aria-pressed="false" data-filter="rampdown">Equipo detenido · Ramp down</button>
+          <button class="filter" type="button" aria-pressed="false" data-filter="mecanica">Mecánica</button>
+          <button class="filter" type="button" aria-pressed="false" data-filter="electricidad">Electricidad</button>
+          <button class="filter" type="button" aria-pressed="false" data-filter="rampup">Ramp up</button>
+          <button class="filter" type="button" aria-pressed="false" data-filter="housekeeping">Housekeeping</button>
         </div>
         <label>
           <span class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Buscar protocolos</span>
@@ -468,7 +470,7 @@
           </div>
         </article>
       </div>
-      <p class="source-note" id="alcance"><strong>Base documental:</strong> “Carta Gantt C - OCFC2503 Outage 624S Clarificador 2 (BSD 02.12.2026)”. <strong>Dato por confirmar:</strong> el nombre del archivo indica OCFC2503, mientras que la fila resumen de la carta muestra OCFC2502. Los puntos de control y evidencias son una guía de calidad elaborada a partir de las tareas visibles; validar el código y el contenido contra los documentos aprobados del sitio antes de distribuirla o usarla como instrucción.</p>
+      <p class="source-note" id="alcance"><strong>Base documental:</strong> “Carta Gantt C - OCFC2503 Outage 624S Clarificador 2 (BSD 02.12.2026)”. <strong>Dato por confirmar:</strong> el nombre del archivo indica OCFC2503, mientras que la fila resumen de la carta muestra OCFC2502. Las actividades y fechas reflejan las tareas de la carta; los controles son una guía y deben validarse contra los documentos aprobados del sitio.</p>
       <aside class="alert" aria-label="Nota importante">
         <div class="alert-icon" aria-hidden="true">!</div>
         <div>
@@ -494,10 +496,84 @@
     <div class="report-content" id="report-content"></div>
   </dialog>
 
+  <script src="gantt-activities.js"></script>
   <script>
     const SUPABASE_URL = "https://ajtwfzsgdybsmlgcltrn.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_Zl-Vx0ibewhj8ThjrCLDWA_zgq1Khbh";
     const SUPABASE_TABLE = "outage_checklist";
+    const protocolGrid = document.querySelector("#protocol-grid");
+    const categoryNames = {
+      preparativos: "Preparativos",
+      rampdown: "Equipo detenido · Ramp down",
+      mecanica: "Mecánica",
+      electricidad: "Electricidad",
+      rampup: "Ramp up",
+      housekeeping: "Housekeeping",
+    };
+
+    if (!Array.isArray(window.GANTT_ACTIVITIES)) {
+      throw new Error("No se pudo cargar el catálogo de actividades de la carta Gantt.");
+    }
+
+    const protocolFragment = document.createDocumentFragment();
+    for (const activity of window.GANTT_ACTIVITIES) {
+      const card = document.createElement("article");
+      card.className = "protocol-card";
+      card.dataset.category = activity.category;
+      card.dataset.activityId = String(activity.id);
+      card.dataset.search = `${activity.id} ${activity.name} ${(activity.items || []).map((item) => item.name).join(" ")}`;
+
+      const cardTop = document.createElement("div");
+      cardTop.className = "card-top";
+      const meta = document.createElement("div");
+      meta.className = "card-meta";
+      appendTextElement(meta, "span", "card-number", `GANTT ${String(activity.id).padStart(4, "0")}`);
+      appendTextElement(meta, "span", "card-progress", "0/0 listos");
+      appendTextElement(meta, "span", "", activity.schedule);
+      cardTop.append(meta);
+      appendTextElement(cardTop, "h3", "", activity.name);
+      appendTextElement(
+        cardTop,
+        "p",
+        "",
+        activity.items
+          ? "Verificación agrupada de recursos e insumos detallados en esta actividad de la carta."
+          : "Actividad de la carta Gantt; registra las verificaciones y evidencias aplicables.",
+      );
+
+      const cardBody = document.createElement("div");
+      cardBody.className = "card-body";
+      appendTextElement(cardBody, "h4", "", "Verificaciones");
+      const checklist = document.createElement("ul");
+      checklist.className = "checklist";
+      const verificationItems = activity.items
+        ? activity.items.map((item) => `Verificar cantidad, identificación, condición y disponibilidad: ${item.name}.`)
+        : [
+          "Confirmar documentos aprobados, permisos, aislamientos y condiciones previas aplicables.",
+          `Ejecutar «${activity.name}» según la secuencia aprobada y registrar medidas, cantidades o resultados.`,
+          "Inspeccionar el resultado, verificar los criterios aprobados y documentar desviaciones y cierre.",
+        ];
+      for (const verification of verificationItems) {
+        appendTextElement(checklist, "li", "", verification);
+      }
+      cardBody.append(checklist);
+
+      const record = document.createElement("div");
+      record.className = "record";
+      appendTextElement(record, "strong", "", "Evidencia sugerida:");
+      record.append(
+        document.createTextNode(
+          activity.items
+            ? " checklist de disponibilidad, certificados aplicables y registro de faltantes."
+            : " registro de ejecución, inspección o mediciones, fotografías y liberación cuando corresponda.",
+        ),
+      );
+      cardBody.append(record);
+      card.append(cardTop, cardBody);
+      protocolFragment.append(card);
+    }
+    protocolGrid.replaceChildren(protocolFragment);
+
     const filterButtons = [...document.querySelectorAll(".filter")];
     const cards = [...document.querySelectorAll(".protocol-card")];
     const searchInput = document.querySelector("#search");
@@ -516,9 +592,10 @@
     let isResetting = false;
     const SUPABASE_STORAGE_BUCKET = "outage-evidence";
     const MAX_EVIDENCE_SIZE = 25 * 1024 * 1024;
+    const EVIDENCE_FOLDER = "ACTIVITY-EVIDENCE";
 
     function checkKey(card, index) {
-      return `${card.querySelector(".card-number").textContent.trim()}:${index}`;
+      return `GANTT:${card.dataset.activityId}:${index}`;
     }
 
     function setSaveStatus(message, state = "") {
@@ -601,45 +678,57 @@
     }
 
     function evidencePath(card, file) {
-      const protocol = card.querySelector(".card-number").textContent.trim().split("/")[0].trim();
       const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
-      return `${protocol}/${timestamp}-${sanitizeEvidenceName(file.name)}`;
+      return `${EVIDENCE_FOLDER}/${card.dataset.activityId}-${timestamp}-${sanitizeEvidenceName(file.name)}`;
     }
 
-    async function fetchEvidenceFiles(card) {
+    async function fetchEvidenceObjects(prefix) {
       if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
         throw new Error("la carga de evidencia no está configurada");
       }
-      const protocol = card.querySelector(".card-number").textContent.trim().split("/")[0].trim();
-      const response = await fetch(
-        `${SUPABASE_URL.replace(/\/$/, "")}/storage/v1/object/list/${SUPABASE_STORAGE_BUCKET}`,
-        {
-          method: "POST",
-          headers: supabaseHeaders(),
-          body: JSON.stringify({ prefix: `${protocol}/`, limit: 100, sortBy: { column: "name", order: "desc" } }),
-        },
-      );
-      if (!response.ok) throw new Error(`el servidor respondió HTTP ${response.status}`);
-      const objects = await response.json();
-      if (!Array.isArray(objects)) throw new Error("el servidor devolvió datos con un formato inesperado");
-      return objects
-        .filter((object) => object && object.name)
-        .map((object) => {
-          const fullPath = `${protocol}/${object.name}`;
-          return {
-            name: object.name.replace(/^\d{4}-\d{2}-\d{2}T.*?-/, ""),
-            url: `${SUPABASE_URL.replace(/\/$/, "")}/storage/v1/object/public/${SUPABASE_STORAGE_BUCKET}/${fullPath.split("/").map(encodeURIComponent).join("/")}?v=${encodeURIComponent(object.updated_at || object.created_at || object.name)}`,
-          };
-        });
+      const allObjects = [];
+      const limit = 1000;
+      for (let offset = 0; ; offset += limit) {
+        const response = await fetch(
+          `${SUPABASE_URL.replace(/\/$/, "")}/storage/v1/object/list/${SUPABASE_STORAGE_BUCKET}`,
+          {
+            method: "POST",
+            headers: supabaseHeaders(),
+            body: JSON.stringify({ prefix, limit, offset, sortBy: { column: "name", order: "desc" } }),
+          },
+        );
+        if (!response.ok) throw new Error(`el servidor respondió HTTP ${response.status}`);
+        const objects = await response.json();
+        if (!Array.isArray(objects)) throw new Error("el servidor devolvió datos con un formato inesperado");
+        allObjects.push(...objects.filter((object) => object && object.name));
+        if (objects.length < limit) return allObjects;
+      }
     }
 
-    async function listEvidence(card, statusElement, listElement) {
-      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
-        statusElement.textContent = "Carga no configurada";
-        statusElement.dataset.state = "error";
-        return;
+    function evidenceFilesByActivity(objects) {
+      const filesByActivity = new Map();
+      for (const object of objects) {
+        const name = object.name.replace(new RegExp(`^${EVIDENCE_FOLDER}/`), "");
+        const match = /^(\d+)-/.exec(name);
+        if (!match) continue;
+        const activityId = Number(match[1]);
+        const fileName = name.replace(/^\d+-\d{4}-\d{2}-\d{2}T.*?-/, "");
+        const path = `${EVIDENCE_FOLDER}/${name}`;
+        const files = filesByActivity.get(activityId) || [];
+        files.push({
+          name: fileName,
+          url: `${SUPABASE_URL.replace(/\/$/, "")}/storage/v1/object/public/${SUPABASE_STORAGE_BUCKET}/${path.split("/").map(encodeURIComponent).join("/")}?v=${encodeURIComponent(object.updated_at || object.created_at || object.name)}`,
+        });
+        filesByActivity.set(activityId, files);
       }
-      const files = await fetchEvidenceFiles(card);
+      return filesByActivity;
+    }
+
+    function renderEvidenceList(card, files) {
+      const uploader = card.querySelector(".evidence-upload");
+      if (!uploader) return;
+      const statusElement = uploader.querySelector(".evidence-status");
+      const listElement = uploader.querySelector(".evidence-file-list");
       listElement.replaceChildren();
       for (const file of files) {
         const li = document.createElement("li");
@@ -653,6 +742,15 @@
       }
       statusElement.textContent = listElement.children.length ? `${listElement.children.length} archivo(s)` : "Sin archivos";
       statusElement.dataset.state = "success";
+    }
+
+    async function loadEvidenceCatalog() {
+      const objects = await fetchEvidenceObjects(`${EVIDENCE_FOLDER}/`);
+      const filesByActivity = evidenceFilesByActivity(objects);
+      for (const card of cards) {
+        renderEvidenceList(card, filesByActivity.get(Number(card.dataset.activityId)) || []);
+      }
+      return filesByActivity;
     }
 
     function setupEvidenceUploader(card) {
@@ -676,10 +774,6 @@
       const input = uploader.querySelector("input");
       const statusElement = uploader.querySelector(".evidence-status");
       const listElement = uploader.querySelector(".evidence-file-list");
-      listEvidence(card, statusElement, listElement).catch((error) => {
-        statusElement.textContent = `No se pudieron listar: ${error.message}`;
-        statusElement.dataset.state = "error";
-      });
 
       input.addEventListener("change", async () => {
         const file = input.files && input.files[0];
@@ -708,7 +802,19 @@
             },
           );
           if (!response.ok) throw new Error(`el servidor respondió HTTP ${response.status}`);
-          await listEvidence(card, statusElement, listElement);
+          const filesByActivity = await loadEvidenceCatalog();
+          const currentFiles = filesByActivity.get(Number(card.dataset.activityId)) || [];
+          listElement.replaceChildren();
+          for (const uploadedFile of currentFiles) {
+            const li = document.createElement("li");
+            const link = document.createElement("a");
+            link.href = uploadedFile.url;
+            link.target = "_blank";
+            link.rel = "noopener";
+            link.textContent = uploadedFile.name;
+            li.append(link);
+            listElement.append(li);
+          }
           statusElement.textContent = "Archivo cargado";
           statusElement.dataset.state = "success";
         } catch (error) {
@@ -855,10 +961,11 @@
     }
 
     async function buildReport() {
-      const evidenceByCard = await Promise.all(cards.map(async (card) => ({
+      const evidenceByActivity = await loadEvidenceCatalog();
+      const evidenceByCard = cards.map((card) => ({
         card,
-        files: await fetchEvidenceFiles(card),
-      })));
+        files: evidenceByActivity.get(Number(card.dataset.activityId)) || [],
+      }));
       const allChecks = cards.flatMap((card) => [...card.querySelectorAll(".check-input")]);
       const completed = allChecks.filter((checkbox) => checkbox.checked).length;
       const pending = allChecks.length - completed;
@@ -1054,6 +1161,14 @@
     }
 
     searchInput.addEventListener("input", updateCards);
+    for (const card of cards) setupEvidenceUploader(card);
+    loadEvidenceCatalog().catch((error) => {
+      for (const card of cards) {
+        const statusElement = card.querySelector(".evidence-status");
+        statusElement.textContent = `No se pudieron listar: ${error.message}`;
+        statusElement.dataset.state = "error";
+      }
+    });
     updateProgress();
     connectSharedProgress();
   </script>
