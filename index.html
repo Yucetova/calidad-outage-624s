@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102a2a">
+  <meta name="theme-color" content="#FFC000">
   <meta name="description" content="Guía de control de calidad para el outage 624S Clarificador 2, organizada según la carta Gantt del proyecto.">
   <title>Protocolos de calidad | Outage 624S Clarificador 2</title>
   <style>
@@ -35,17 +35,17 @@
       position: sticky;
       z-index: 5;
       top: 0;
-      background: rgb(16 42 42 / 96%);
-      color: white;
-      border-bottom: 1px solid rgb(255 255 255 / 12%);
+      background: #FFC000;
+      color: var(--ink);
+      border-bottom: 1px solid rgb(23 43 42 / 12%);
       backdrop-filter: blur(12px);
     }
     .topbar-inner { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .brand { display: flex; align-items: center; gap: 11px; font-size: .9rem; font-weight: 750; letter-spacing: .01em; }
-    .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 9px; background: var(--orange); color: var(--green-dark); font-weight: 900; }
-    .topbar nav { display: flex; gap: 23px; font-size: .84rem; color: #d4e2dc; }
+    .brand-logo { display: block; width: auto; height: 44px; max-width: min(196px, 42vw); object-fit: contain; }
+    .topbar nav { display: flex; gap: 23px; font-size: .84rem; color: #34423f; }
     .topbar nav a { text-decoration: none; }
-    .topbar nav a:hover, .topbar nav a:focus-visible { color: white; text-decoration: underline; text-underline-offset: 4px; }
+    .topbar nav a:hover, .topbar nav a:focus-visible { color: var(--green-dark); text-decoration: underline; text-underline-offset: 4px; }
 
     .hero { overflow: hidden; position: relative; padding: 66px 0 58px; color: white; background: var(--green-dark); }
     .hero::after { content: ""; position: absolute; width: 440px; height: 440px; border: 1px solid rgb(255 255 255 / 9%); border-radius: 50%; right: -80px; top: -190px; box-shadow: 0 0 0 48px rgb(255 255 255 / 3%), 0 0 0 100px rgb(255 255 255 / 2%); pointer-events: none; }
@@ -223,8 +223,7 @@
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="#inicio" aria-label="Ir al inicio">
-        <span class="brand-mark" aria-hidden="true">Q</span>
-        <span>GUÍA DE CALIDAD <span style="font-weight:400;color:#b7c9c1">/ 624S</span></span>
+        <img class="brand-logo" src="Logo_Berliam%20con%20slogan.png" alt="Berliam. Juntos, es posible.">
       </a>
       <nav aria-label="Navegación principal">
         <a href="#resumen">Resumen</a>
