@@ -606,11 +606,9 @@
       return `${protocol}/${timestamp}-${sanitizeEvidenceName(file.name)}`;
     }
 
-    async function listEvidence(card, statusElement, listElement) {
+    async function fetchEvidenceFiles(card) {
       if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
-        statusElement.textContent = "Carga no configurada";
-        statusElement.dataset.state = "error";
-        return;
+        throw new Error("la carga de evidencia no está configurada");
       }
       const protocol = card.querySelector(".card-number").textContent.trim().split("/")[0].trim();
       const response = await fetch(
@@ -623,16 +621,33 @@
       );
       if (!response.ok) throw new Error(`el servidor respondió HTTP ${response.status}`);
       const objects = await response.json();
+      if (!Array.isArray(objects)) throw new Error("el servidor devolvió datos con un formato inesperado");
+      return objects
+        .filter((object) => object && object.name)
+        .map((object) => {
+          const fullPath = `${protocol}/${object.name}`;
+          return {
+            name: object.name.replace(/^\d{4}-\d{2}-\d{2}T.*?-/, ""),
+            url: `${SUPABASE_URL.replace(/\/$/, "")}/storage/v1/object/public/${SUPABASE_STORAGE_BUCKET}/${fullPath.split("/").map(encodeURIComponent).join("/")}?v=${encodeURIComponent(object.updated_at || object.created_at || object.name)}`,
+          };
+        });
+    }
+
+    async function listEvidence(card, statusElement, listElement) {
+      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+        statusElement.textContent = "Carga no configurada";
+        statusElement.dataset.state = "error";
+        return;
+      }
+      const files = await fetchEvidenceFiles(card);
       listElement.replaceChildren();
-      for (const object of Array.isArray(objects) ? objects : []) {
-        if (!object.name) continue;
-        const fullPath = `${protocol}/${object.name}`;
+      for (const file of files) {
         const li = document.createElement("li");
         const link = document.createElement("a");
-        link.href = `${SUPABASE_URL.replace(/\/$/, "")}/storage/v1/object/public/${SUPABASE_STORAGE_BUCKET}/${fullPath.split("/").map(encodeURIComponent).join("/")}?v=${encodeURIComponent(object.updated_at || object.created_at || object.name)}`;
+        link.href = file.url;
         link.target = "_blank";
         link.rel = "noopener";
-        link.textContent = object.name.replace(/^\d{4}-\d{2}-\d{2}T.*?-/, "");
+        link.textContent = file.name;
         li.append(link);
         listElement.append(li);
       }
@@ -839,7 +854,11 @@
       return element;
     }
 
-    function buildReport() {
+    async function buildReport() {
+      const evidenceByCard = await Promise.all(cards.map(async (card) => ({
+        card,
+        files: await fetchEvidenceFiles(card),
+      })));
       const allChecks = cards.flatMap((card) => [...card.querySelectorAll(".check-input")]);
       const completed = allChecks.filter((checkbox) => checkbox.checked).length;
       const pending = allChecks.length - completed;
@@ -929,6 +948,48 @@
         reportContent.append(section);
       }
 
+      const annexes = document.createElement("section");
+      annexes.className = "report-section";
+      appendTextElement(annexes, "h3", "", "Anexos · Archivos de respaldo");
+      const annexTable = document.createElement("table");
+      annexTable.className = "report-table";
+      annexTable.innerHTML = "<thead><tr><th>Protocolo</th><th>Archivo</th></tr></thead>";
+      const annexBody = document.createElement("tbody");
+      let annexCount = 0;
+      for (const { card, files } of evidenceByCard) {
+        const protocol = card.querySelector("h3").textContent;
+        if (!files.length) {
+          const row = document.createElement("tr");
+          appendTextElement(row, "td", "", protocol);
+          appendTextElement(row, "td", "", "Sin archivos adjuntos");
+          annexBody.append(row);
+          continue;
+        }
+        for (const file of files) {
+          const row = document.createElement("tr");
+          appendTextElement(row, "td", "", protocol);
+          const cell = document.createElement("td");
+          const link = document.createElement("a");
+          link.href = file.url;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = file.name;
+          cell.append(link);
+          row.append(cell);
+          annexBody.append(row);
+          annexCount++;
+        }
+      }
+      annexTable.append(annexBody);
+      annexes.append(annexTable);
+      reportContent.append(annexes);
+      appendTextElement(
+        annexes,
+        "p",
+        "report-note",
+        `${annexCount} archivo(s) de respaldo. Los enlaces requieren conexión a internet para abrir los documentos.`,
+      );
+
       appendTextElement(
         reportContent,
         "p",
@@ -940,10 +1001,10 @@
     reportButton.addEventListener("click", async () => {
       if (!sharedProgressReady || pendingWrites.size) return;
       reportButton.disabled = true;
-      setSaveStatus("Actualizando avance para generar el informe…");
+      setSaveStatus("Actualizando avance y anexos para generar el informe…");
       try {
         await readSharedProgress();
-        buildReport();
+        await buildReport();
         reportDialog.showModal();
         setSaveStatus("Informe generado con el avance compartido actual.", "success");
       } catch (error) {
